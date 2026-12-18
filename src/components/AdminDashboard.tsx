@@ -258,11 +258,14 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
             onClick={() => onNavigate('/')}
             className="flex items-center gap-2.5 whitespace-nowrap font-display text-lg font-extrabold tracking-[0.1em] text-[#f3f4ef]"
           >
-            <span className="grid h-7 w-7 -skew-x-12 place-items-center border border-[#c5ef3a] font-display text-base font-extrabold text-[#c5ef3a]">
-              V
-            </span>
+            <img
+              src="/assets/vale-bike-logo.png"
+              alt="Logo oficial Vale Bike"
+              referrerPolicy="no-referrer"
+              className="h-9 w-9 shrink-0 rounded-full object-cover"
+            />
             <span>
-              VALE <span className="text-[#c5ef3a]">BIKE</span>
+              VALE <span className="text-[#F27D16]">BIKE</span>
             </span>
           </button>
           <button
@@ -292,7 +295,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                 }}
                 className={`flex h-10 w-full items-center gap-3 px-3 text-left text-xs font-medium transition-colors ${
                   active
-                    ? 'bg-[#c5ef3a]/12 text-[#c5ef3a]'
+                    ? 'bg-[#F27D16]/12 text-[#F27D16]'
                     : 'text-[#a9ada4] hover:bg-white/5 hover:text-[#f3f4ef]'
                 }`}
               >
@@ -301,7 +304,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                 {typeof item.count === 'number' && item.count > 0 && (
                   <span
                     className={`font-mono text-xs tabular-nums ${
-                      item.id === 'inventory' ? 'text-[#ff6b25]' : 'text-[#c5ef3a]'
+                      item.id === 'inventory' ? 'text-[#ff6b25]' : 'text-[#F27D16]'
                     }`}
                   >
                     {item.count}
@@ -314,9 +317,12 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
 
         <div className="mt-auto border-t border-white/10 pt-4">
           <div className="flex items-center gap-3 px-2 py-2">
-            <span className="grid h-8 w-8 shrink-0 place-items-center bg-[#c5ef3a]/15 font-mono text-xs font-bold text-[#c5ef3a]">
-              VB
-            </span>
+            <img
+              src="/assets/vale-bike-logo.png"
+              alt="Equipe Vale Bike"
+              referrerPolicy="no-referrer"
+              className="h-8 w-8 shrink-0 rounded-full object-cover"
+            />
             <div className="min-w-0">
               <p className="truncate text-xs font-semibold text-[#f3f4ef]">Equipe Vale Bike</p>
               <p className="truncate text-[11px] text-[#969b90]">Gestão da oficina</p>
@@ -325,7 +331,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
           <button
             type="button"
             onClick={() => onNavigate('/')}
-            className="mt-2 flex w-full items-center gap-2 px-2 py-2 text-xs text-[#969b90] transition-colors hover:text-[#c5ef3a]"
+            className="mt-2 flex w-full items-center gap-2 px-2 py-2 text-xs text-[#969b90] transition-colors hover:text-[#F27D16]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Voltar ao site público
@@ -366,7 +372,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar cliente, OS, peça..."
-                className="h-10 w-48 border border-[#30332d] bg-[#181a17] pr-3 pl-9 text-xs text-[#f3f4ef] placeholder-[#777d72] outline-none focus:border-[#c5ef3a] sm:w-64"
+                className="h-10 w-48 border border-[#30332d] bg-[#181a17] pr-3 pl-9 text-xs text-[#f3f4ef] placeholder-[#777d72] outline-none focus:border-[#F27D16] sm:w-64"
               />
             </div>
 
@@ -374,7 +380,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
               type="button"
               onClick={() => loadAll(true)}
               title="Atualizar dados"
-              className="inline-flex h-10 w-10 items-center justify-center border border-[#30332d] bg-[#181a17] text-[#f3f4ef] transition-colors hover:border-[#c5ef3a]"
+              className="inline-flex h-10 w-10 items-center justify-center border border-[#30332d] bg-[#181a17] text-[#f3f4ef] transition-colors hover:border-[#F27D16]"
             >
               <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
             </button>
@@ -413,11 +419,11 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
               <button
                 type="button"
                 onClick={() => setActiveSection('requests')}
-                className="border border-white/10 bg-[#181a17] p-5 text-left transition-colors hover:border-[#c5ef3a]/40"
+                className="border border-white/10 bg-[#181a17] p-5 text-left transition-colors hover:border-[#F27D16]/40"
               >
                 <div className="flex items-center justify-between text-xs font-medium text-[#a2a69c]">
                   <span>Solicitações novas</span>
-                  <Inbox className="h-4 w-4 text-[#c5ef3a]" aria-hidden="true" />
+                  <Inbox className="h-4 w-4 text-[#F27D16]" aria-hidden="true" />
                 </div>
                 <strong className="mt-2 block font-display text-4xl font-bold text-[#f3f4ef] tabular-nums">
                   {loading ? '—' : summary.requests}
@@ -428,7 +434,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
               <button
                 type="button"
                 onClick={() => setActiveSection('orders')}
-                className="border border-white/10 bg-[#181a17] p-5 text-left transition-colors hover:border-[#c5ef3a]/40"
+                className="border border-white/10 bg-[#181a17] p-5 text-left transition-colors hover:border-[#F27D16]/40"
               >
                 <div className="flex items-center justify-between text-xs font-medium text-[#a2a69c]">
                   <span>OS em aberto</span>
@@ -443,7 +449,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
               <button
                 type="button"
                 onClick={() => setActiveSection('customers')}
-                className="border border-white/10 bg-[#181a17] p-5 text-left transition-colors hover:border-[#c5ef3a]/40"
+                className="border border-white/10 bg-[#181a17] p-5 text-left transition-colors hover:border-[#F27D16]/40"
               >
                 <div className="flex items-center justify-between text-xs font-medium text-[#a2a69c]">
                   <span>Clientes cadastrados</span>
@@ -458,7 +464,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
               <button
                 type="button"
                 onClick={() => setActiveSection('inventory')}
-                className="border border-white/10 bg-[#181a17] p-5 text-left transition-colors hover:border-[#c5ef3a]/40"
+                className="border border-white/10 bg-[#181a17] p-5 text-left transition-colors hover:border-[#F27D16]/40"
               >
                 <div className="flex items-center justify-between text-xs font-medium text-[#a2a69c]">
                   <span>Estoque para revisar</span>
@@ -480,7 +486,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                 <section className="border border-white/10 bg-[#181a17] p-5 xl:col-span-2">
                   <div className="mb-4 flex items-center justify-between">
                     <div>
-                      <p className="text-[11px] font-semibold tracking-[0.14em] text-[#c5ef3a] uppercase">
+                      <p className="text-[11px] font-semibold tracking-[0.14em] text-[#F27D16] uppercase">
                         Entrada do site
                       </p>
                       <h2 className="font-display text-2xl font-bold text-[#f3f4ef]">
@@ -490,7 +496,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                     <button
                       type="button"
                       onClick={() => setActiveSection('requests')}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#c5ef3a] hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#F27D16] hover:underline"
                     >
                       Ver todas
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -517,7 +523,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                 {/* Priorities Panel */}
                 <section className="flex flex-col justify-between border border-white/10 bg-[#181a17] p-5">
                   <div>
-                    <p className="text-[11px] font-semibold tracking-[0.14em] text-[#c5ef3a] uppercase">
+                    <p className="text-[11px] font-semibold tracking-[0.14em] text-[#F27D16] uppercase">
                       Atenção da equipe
                     </p>
                     <h2 className="font-display text-2xl font-bold text-[#f3f4ef]">Prioridades</h2>
@@ -545,7 +551,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                         onClick={() => setActiveSection('inventory')}
                         className="flex w-full items-center gap-3 py-4 text-left transition-colors hover:bg-white/[0.02]"
                       >
-                        <span className="grid h-9 w-9 shrink-0 place-items-center bg-[#c5ef3a]/15 text-[#c5ef3a]">
+                        <span className="grid h-9 w-9 shrink-0 place-items-center bg-[#F27D16]/15 text-[#F27D16]">
                           <Package className="h-4 w-4" />
                         </span>
                         <div className="min-w-0 flex-1">
@@ -570,7 +576,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                 <section className="border border-white/10 bg-[#181a17] p-5 xl:col-span-2">
                   <div className="mb-4 flex items-center justify-between">
                     <div>
-                      <p className="text-[11px] font-semibold tracking-[0.14em] text-[#c5ef3a] uppercase">
+                      <p className="text-[11px] font-semibold tracking-[0.14em] text-[#F27D16] uppercase">
                         Fluxo da oficina
                       </p>
                       <h2 className="font-display text-2xl font-bold text-[#f3f4ef]">
@@ -580,7 +586,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                     <button
                       type="button"
                       onClick={() => setModal({ type: 'order' })}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#c5ef3a] hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#F27D16] hover:underline"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       Criar OS
@@ -600,7 +606,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                 <section className="border border-white/10 bg-[#181a17] p-5">
                   <div className="mb-4 flex items-center justify-between">
                     <div>
-                      <p className="text-[11px] font-semibold tracking-[0.14em] text-[#c5ef3a] uppercase">
+                      <p className="text-[11px] font-semibold tracking-[0.14em] text-[#F27D16] uppercase">
                         Peças &amp; acessórios
                       </p>
                       <h2 className="font-display text-2xl font-bold text-[#f3f4ef]">Estoque</h2>
@@ -608,7 +614,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                     <button
                       type="button"
                       onClick={() => setModal({ type: 'product' })}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#c5ef3a] hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#F27D16] hover:underline"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       Produto
@@ -643,13 +649,13 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                                 type="button"
                                 onClick={() => handleStockDelta(item, -1)}
                                 aria-label={`Reduzir estoque de ${item.name}`}
-                                className="grid h-7 w-7 place-items-center border border-white/15 text-[#d1d3cd] hover:border-[#c5ef3a]"
+                                className="grid h-7 w-7 place-items-center border border-white/15 text-[#d1d3cd] hover:border-[#F27D16]"
                               >
                                 <Minus className="h-3 w-3" />
                               </button>
                               <span
                                 className={`min-w-7 text-center font-display text-xl font-bold tabular-nums ${
-                                  isLow ? 'text-[#ff6b25]' : 'text-[#c5ef3a]'
+                                  isLow ? 'text-[#ef4444]' : 'text-[#F27D16]'
                                 }`}
                               >
                                 {item.quantity}
@@ -658,7 +664,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                                 type="button"
                                 onClick={() => handleStockDelta(item, 1)}
                                 aria-label={`Aumentar estoque de ${item.name}`}
-                                className="grid h-7 w-7 place-items-center border border-white/15 text-[#d1d3cd] hover:border-[#c5ef3a]"
+                                className="grid h-7 w-7 place-items-center border border-white/15 text-[#d1d3cd] hover:border-[#F27D16]"
                               >
                                 <Plus className="h-3 w-3" />
                               </button>
@@ -675,7 +681,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
               <section className="border border-white/10 bg-[#181a17] p-5">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-[11px] font-semibold tracking-[0.14em] text-[#c5ef3a] uppercase">
+                    <p className="text-[11px] font-semibold tracking-[0.14em] text-[#F27D16] uppercase">
                       Relacionamento
                     </p>
                     <h2 className="font-display text-2xl font-bold text-[#f3f4ef]">
@@ -685,7 +691,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                   <button
                     type="button"
                     onClick={() => setModal({ type: 'customer' })}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#c5ef3a] hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#F27D16] hover:underline"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Novo cliente
@@ -703,7 +709,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                         key={c.id}
                         className="flex items-center gap-3 border border-white/10 bg-[#131512] p-3"
                       >
-                        <span className="grid h-9 w-9 shrink-0 place-items-center bg-[#c5ef3a]/15 font-mono text-xs font-bold text-[#c5ef3a]">
+                        <span className="grid h-9 w-9 shrink-0 place-items-center bg-[#F27D16]/15 font-mono text-xs font-bold text-[#F27D16]">
                           {getInitials(c.name)}
                         </span>
                         <div className="min-w-0">
@@ -766,7 +772,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                 <button
                   type="button"
                   onClick={() => setModal({ type: 'order' })}
-                  className="inline-flex h-10 items-center gap-2 bg-[#c5ef3a] px-4 text-xs font-bold uppercase tracking-wider text-[#151810]"
+                  className="inline-flex h-10 items-center gap-2 bg-[#F27D16] px-4 text-xs font-bold uppercase tracking-wider text-[#151810]"
                 >
                   <Plus className="h-4 w-4" />
                   Nova OS
@@ -797,7 +803,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                 <button
                   type="button"
                   onClick={() => setModal({ type: 'customer' })}
-                  className="inline-flex h-10 items-center gap-2 bg-[#c5ef3a] px-4 text-xs font-bold uppercase tracking-wider text-[#151810]"
+                  className="inline-flex h-10 items-center gap-2 bg-[#F27D16] px-4 text-xs font-bold uppercase tracking-wider text-[#151810]"
                 >
                   <Plus className="h-4 w-4" />
                   Novo cliente
@@ -856,7 +862,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                 <button
                   type="button"
                   onClick={() => setModal({ type: 'bike' })}
-                  className="inline-flex h-10 items-center gap-2 bg-[#c5ef3a] px-4 text-xs font-bold uppercase tracking-wider text-[#151810]"
+                  className="inline-flex h-10 items-center gap-2 bg-[#F27D16] px-4 text-xs font-bold uppercase tracking-wider text-[#151810]"
                 >
                   <Plus className="h-4 w-4" />
                   Cadastrar bike
@@ -918,7 +924,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                 <button
                   type="button"
                   onClick={() => setModal({ type: 'product' })}
-                  className="inline-flex h-10 items-center gap-2 bg-[#c5ef3a] px-4 text-xs font-bold uppercase tracking-wider text-[#151810]"
+                  className="inline-flex h-10 items-center gap-2 bg-[#F27D16] px-4 text-xs font-bold uppercase tracking-wider text-[#151810]"
                 >
                   <Plus className="h-4 w-4" />
                   Adicionar produto
@@ -956,7 +962,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                               {formatCurrencyBRL(p.price)}
                             </td>
                             <td className="py-3.5 pr-4">
-                              <span className={isLow ? 'font-semibold text-[#ff6b25]' : 'text-[#c5ef3a]'}>
+                              <span className={isLow ? 'font-semibold text-[#ef4444]' : 'text-[#F27D16]'}>
                                 {isLow ? `Repor (mín. ${p.min_quantity})` : 'Normal'}
                               </span>
                             </td>
@@ -965,13 +971,13 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                                 <button
                                   type="button"
                                   onClick={() => handleStockDelta(p, -1)}
-                                  className="grid h-7 w-7 place-items-center border border-white/15 hover:border-[#c5ef3a]"
+                                  className="grid h-7 w-7 place-items-center border border-white/15 hover:border-[#F27D16]"
                                 >
                                   <Minus className="h-3 w-3" />
                                 </button>
                                 <span
                                   className={`min-w-7 text-center font-mono text-sm font-bold tabular-nums ${
-                                    isLow ? 'text-[#ff6b25]' : 'text-[#c5ef3a]'
+                                    isLow ? 'text-[#ef4444]' : 'text-[#F27D16]'
                                   }`}
                                 >
                                   {p.quantity}
@@ -979,7 +985,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                                 <button
                                   type="button"
                                   onClick={() => handleStockDelta(p, 1)}
-                                  className="grid h-7 w-7 place-items-center border border-white/15 hover:border-[#c5ef3a]"
+                                  className="grid h-7 w-7 place-items-center border border-white/15 hover:border-[#F27D16]"
                                 >
                                   <Plus className="h-3 w-3" />
                                 </button>
@@ -1057,7 +1063,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
         <div
           role="status"
           aria-live="polite"
-          className="fixed right-6 bottom-6 z-50 bg-[#c5ef3a] px-5 py-3 text-xs font-bold text-[#171910] shadow-lg"
+          className="fixed right-6 bottom-6 z-50 bg-[#F27D16] px-5 py-3 text-xs font-bold text-[#171910] shadow-lg"
         >
           {toastMsg}
         </div>
@@ -1134,7 +1140,7 @@ function RequestsTable({
                       aria-label={`Status da solicitação de ${customer?.name || 'cliente'}`}
                       value={req.status}
                       onChange={(e) => onStatusChange(req.id, e.target.value)}
-                      className="h-8 border border-white/15 bg-[#242620] px-2 text-xs font-medium text-[#c5ef3a] outline-none focus:border-[#c5ef3a]"
+                      className="h-8 border border-white/15 bg-[#242620] px-2 text-xs font-medium text-[#F27D16] outline-none focus:border-[#F27D16]"
                     >
                       {REQUEST_STATUSES.map((st) => (
                         <option key={st} value={st}>
@@ -1147,7 +1153,7 @@ function RequestsTable({
                     <button
                       type="button"
                       onClick={() => onCreateOrder(req)}
-                      className="inline-flex h-8 items-center border border-white/15 px-2.5 text-[11px] font-semibold text-[#f3f4ef] transition-colors hover:border-[#c5ef3a] hover:text-[#c5ef3a]"
+                      className="inline-flex h-8 items-center border border-white/15 px-2.5 text-[11px] font-semibold text-[#f3f4ef] transition-colors hover:border-[#F27D16] hover:text-[#F27D16]"
                     >
                       Abrir OS
                     </button>
@@ -1228,7 +1234,7 @@ function OrdersTable({
                       aria-label={`Status da OS-${ord.number}`}
                       value={ord.status}
                       onChange={(e) => onStatusChange(ord.id, e.target.value)}
-                      className="h-8 border border-white/15 bg-[#242620] px-2 text-xs font-medium text-[#c5ef3a] outline-none focus:border-[#c5ef3a]"
+                      className="h-8 border border-white/15 bg-[#242620] px-2 text-xs font-medium text-[#F27D16] outline-none focus:border-[#F27D16]"
                     >
                       {ORDER_STATUSES.map((st) => (
                         <option key={st} value={st}>
@@ -1306,7 +1312,7 @@ function OrderModal({
       }}
     >
       <div className="w-full max-w-lg border border-white/20 bg-[#1a1c18] p-6 shadow-2xl">
-        <p className="text-[11px] font-semibold tracking-[0.14em] text-[#c5ef3a] uppercase">
+        <p className="text-[11px] font-semibold tracking-[0.14em] text-[#F27D16] uppercase">
           Oficina · Novo registro
         </p>
         <h2 className="mt-1 mb-5 font-display text-3xl font-bold text-[#f3f4ef]">
@@ -1318,7 +1324,7 @@ function OrderModal({
             <select
               value={customerId}
               onChange={(e) => setCustomerId(e.target.value)}
-              className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#c5ef3a]"
+              className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#F27D16]"
             >
               <option value="">Atendimento de balcão</option>
               {customers.map((c) => (
@@ -1334,7 +1340,7 @@ function OrderModal({
             <select
               value={bikeId}
               onChange={(e) => setBikeId(e.target.value)}
-              className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#c5ef3a]"
+              className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#F27D16]"
             >
               <option value="">Selecione (opcional)</option>
               {bikes.map((b) => {
@@ -1357,7 +1363,7 @@ function OrderModal({
               value={problem}
               onChange={(e) => setProblem(e.target.value)}
               placeholder="Descreva o que precisa ser avaliado"
-              className="border border-[#353831] bg-[#10110f] p-3 text-xs text-[#f3f4ef] outline-none focus:border-[#c5ef3a]"
+              className="border border-[#353831] bg-[#10110f] p-3 text-xs text-[#f3f4ef] outline-none focus:border-[#F27D16]"
             />
           </label>
 
@@ -1369,7 +1375,7 @@ function OrderModal({
                 value={mechanic}
                 onChange={(e) => setMechanic(e.target.value)}
                 placeholder="Responsável"
-                className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#c5ef3a]"
+                className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#F27D16]"
               />
             </label>
 
@@ -1381,7 +1387,7 @@ function OrderModal({
                 min="0"
                 value={total}
                 onChange={(e) => setTotal(e.target.value)}
-                className="h-10 border border-[#353831] bg-[#10110f] px-3 font-mono text-xs text-[#f3f4ef] tabular-nums outline-none focus:border-[#c5ef3a]"
+                className="h-10 border border-[#353831] bg-[#10110f] px-3 font-mono text-xs text-[#f3f4ef] tabular-nums outline-none focus:border-[#F27D16]"
               />
             </label>
           </div>
@@ -1397,7 +1403,7 @@ function OrderModal({
             <button
               type="submit"
               disabled={saving}
-              className="h-10 bg-[#c5ef3a] px-5 text-xs font-bold uppercase tracking-wider text-[#151810] disabled:opacity-60"
+              className="h-10 bg-[#F27D16] px-5 text-xs font-bold uppercase tracking-wider text-[#151810] disabled:opacity-60"
             >
               {saving ? 'Salvando...' : 'Criar OS'}
             </button>
@@ -1455,7 +1461,7 @@ function ProductModal({
       }}
     >
       <div className="w-full max-w-lg border border-white/20 bg-[#1a1c18] p-6 shadow-2xl">
-        <p className="text-[11px] font-semibold tracking-[0.14em] text-[#c5ef3a] uppercase">
+        <p className="text-[11px] font-semibold tracking-[0.14em] text-[#F27D16] uppercase">
           Loja · Novo item
         </p>
         <h2 className="mt-1 mb-5 font-display text-3xl font-bold text-[#f3f4ef]">
@@ -1470,7 +1476,7 @@ function ProductModal({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Ex.: Câmara aro 29"
-              className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#c5ef3a]"
+              className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#F27D16]"
             />
           </label>
 
@@ -1482,7 +1488,7 @@ function ProductModal({
                 value={sku}
                 onChange={(e) => setSku(e.target.value)}
                 placeholder="Ex.: CAM-29"
-                className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#c5ef3a]"
+                className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#F27D16]"
               />
             </label>
             <label className="grid gap-1.5 text-xs text-[#aeb2a8]">
@@ -1492,7 +1498,7 @@ function ProductModal({
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 placeholder="Ex.: Câmaras"
-                className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#c5ef3a]"
+                className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#F27D16]"
               />
             </label>
           </div>
@@ -1505,7 +1511,7 @@ function ProductModal({
                 min="0"
                 value={quantity}
                 onChange={(e) => setQuantity(e.target.value)}
-                className="h-10 border border-[#353831] bg-[#10110f] px-3 font-mono text-xs text-[#f3f4ef] tabular-nums outline-none focus:border-[#c5ef3a]"
+                className="h-10 border border-[#353831] bg-[#10110f] px-3 font-mono text-xs text-[#f3f4ef] tabular-nums outline-none focus:border-[#F27D16]"
               />
             </label>
             <label className="grid gap-1.5 text-xs text-[#aeb2a8]">
@@ -1515,7 +1521,7 @@ function ProductModal({
                 min="0"
                 value={minQuantity}
                 onChange={(e) => setMinQuantity(e.target.value)}
-                className="h-10 border border-[#353831] bg-[#10110f] px-3 font-mono text-xs text-[#f3f4ef] tabular-nums outline-none focus:border-[#c5ef3a]"
+                className="h-10 border border-[#353831] bg-[#10110f] px-3 font-mono text-xs text-[#f3f4ef] tabular-nums outline-none focus:border-[#F27D16]"
               />
             </label>
           </div>
@@ -1528,7 +1534,7 @@ function ProductModal({
               step="0.01"
               value={price}
               onChange={(e) => setPrice(e.target.value)}
-              className="h-10 border border-[#353831] bg-[#10110f] px-3 font-mono text-xs text-[#f3f4ef] tabular-nums outline-none focus:border-[#c5ef3a]"
+              className="h-10 border border-[#353831] bg-[#10110f] px-3 font-mono text-xs text-[#f3f4ef] tabular-nums outline-none focus:border-[#F27D16]"
             />
           </label>
 
@@ -1543,7 +1549,7 @@ function ProductModal({
             <button
               type="submit"
               disabled={saving}
-              className="h-10 bg-[#c5ef3a] px-5 text-xs font-bold uppercase tracking-wider text-[#151810] disabled:opacity-60"
+              className="h-10 bg-[#F27D16] px-5 text-xs font-bold uppercase tracking-wider text-[#151810] disabled:opacity-60"
             >
               {saving ? 'Salvando...' : 'Salvar produto'}
             </button>
@@ -1591,7 +1597,7 @@ function CustomerModal({
       }}
     >
       <div className="w-full max-w-md border border-white/20 bg-[#1a1c18] p-6 shadow-2xl">
-        <p className="text-[11px] font-semibold tracking-[0.14em] text-[#c5ef3a] uppercase">
+        <p className="text-[11px] font-semibold tracking-[0.14em] text-[#F27D16] uppercase">
           Relacionamento · Novo cliente
         </p>
         <h2 className="mt-1 mb-5 font-display text-3xl font-bold text-[#f3f4ef]">
@@ -1606,7 +1612,7 @@ function CustomerModal({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Nome do ciclista"
-              className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#c5ef3a]"
+              className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#F27D16]"
             />
           </label>
           <label className="grid gap-1.5 text-xs text-[#aeb2a8]">
@@ -1616,7 +1622,7 @@ function CustomerModal({
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="(13) 9 0000-0000"
-              className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#c5ef3a]"
+              className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#F27D16]"
             />
           </label>
           <label className="grid gap-1.5 text-xs text-[#aeb2a8]">
@@ -1626,7 +1632,7 @@ function CustomerModal({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="cliente@email.com"
-              className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#c5ef3a]"
+              className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#F27D16]"
             />
           </label>
 
@@ -1641,7 +1647,7 @@ function CustomerModal({
             <button
               type="submit"
               disabled={saving}
-              className="h-10 bg-[#c5ef3a] px-5 text-xs font-bold uppercase tracking-wider text-[#151810] disabled:opacity-60"
+              className="h-10 bg-[#F27D16] px-5 text-xs font-bold uppercase tracking-wider text-[#151810] disabled:opacity-60"
             >
               {saving ? 'Salvando...' : 'Salvar cliente'}
             </button>
@@ -1701,7 +1707,7 @@ function BikeModal({
       }}
     >
       <div className="w-full max-w-lg border border-white/20 bg-[#1a1c18] p-6 shadow-2xl">
-        <p className="text-[11px] font-semibold tracking-[0.14em] text-[#c5ef3a] uppercase">
+        <p className="text-[11px] font-semibold tracking-[0.14em] text-[#F27D16] uppercase">
           Oficina · Registro de bicicleta
         </p>
         <h2 className="mt-1 mb-5 font-display text-3xl font-bold text-[#f3f4ef]">
@@ -1713,7 +1719,7 @@ function BikeModal({
             <select
               value={customerId}
               onChange={(e) => setCustomerId(e.target.value)}
-              className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#c5ef3a]"
+              className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#F27D16]"
             >
               <option value="">Sem vínculo</option>
               {customers.map((c) => (
@@ -1732,7 +1738,7 @@ function BikeModal({
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
                 placeholder="Ex.: Caloi, Oggi, Specialized"
-                className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#c5ef3a]"
+                className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#F27D16]"
               />
             </label>
             <label className="grid gap-1.5 text-xs text-[#aeb2a8]">
@@ -1743,7 +1749,7 @@ function BikeModal({
                 value={model}
                 onChange={(e) => setModel(e.target.value)}
                 placeholder="Ex.: Explorer Comp"
-                className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#c5ef3a]"
+                className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#F27D16]"
               />
             </label>
           </div>
@@ -1754,7 +1760,7 @@ function BikeModal({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#c5ef3a]"
+                className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#F27D16]"
               >
                 <option value="MTB">MTB</option>
                 <option value="Speed / Road">Speed / Road</option>
@@ -1770,7 +1776,7 @@ function BikeModal({
                 value={color}
                 onChange={(e) => setColor(e.target.value)}
                 placeholder="Ex.: Preta"
-                className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#c5ef3a]"
+                className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#F27D16]"
               />
             </label>
             <label className="grid gap-1.5 text-xs text-[#aeb2a8]">
@@ -1780,7 +1786,7 @@ function BikeModal({
                 value={serial}
                 onChange={(e) => setSerial(e.target.value)}
                 placeholder="Opcional"
-                className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#c5ef3a]"
+                className="h-10 border border-[#353831] bg-[#10110f] px-3 text-xs text-[#f3f4ef] outline-none focus:border-[#F27D16]"
               />
             </label>
           </div>
@@ -1796,7 +1802,7 @@ function BikeModal({
             <button
               type="submit"
               disabled={saving}
-              className="h-10 bg-[#c5ef3a] px-5 text-xs font-bold uppercase tracking-wider text-[#151810] disabled:opacity-60"
+              className="h-10 bg-[#F27D16] px-5 text-xs font-bold uppercase tracking-wider text-[#151810] disabled:opacity-60"
             >
               {saving ? 'Salvando...' : 'Salvar bike'}
             </button>
